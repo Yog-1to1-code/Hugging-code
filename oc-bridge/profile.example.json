@@ -1,0 +1,153 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "_comment": "oc-bridge hot-reloadable profile. Matches OpenCode opencode-ai@1.19.6 (@opencode/cli@2.4.5 V2 equivalent). All values verified against source + live capture; see PROTOCOL.md. Re-fetch models at runtime; 'free_models' is a cached snapshot, NOT authoritative.",
+
+  "provider": "opencode",
+
+  "base_url": "https://opencode.ai/inference/openai/v1",
+  "chat_completions_path": "/chat/completions",
+  "responses_path": "/responses",
+  "models_path": "/models",
+
+  "models_url": "https://opencode.ai/inference/openai/v1/models",
+  "models_dev_url": "https://models.opencode.ai/api.json",
+  "models_dev_source_env": "OPENCODE_MODELS_URL",
+  "models_dev_local_env": "OPENCODE_MODELS_PATH",
+  "models_dev_baked_env": "OPENCODE_MODELS_DEV",
+
+  "console_url": "https://opencode.ai/console",
+  "console_api_config_path": "/api/config",
+  "console_api_user_path": "/api/user",
+  "console_api_orgs_path": "/api/orgs",
+  "console_device_code_path": "/auth/device/code",
+  "console_device_token_path": "/auth/device/token",
+  "oauth_client_id": "opencode-cli",
+
+  "alternate_base_urls": {
+    "zen": "https://opencode.ai/zen/v1",
+    "anthropic": "https://opencode.ai/inference/anthropic/v1",
+    "google": "https://opencode.ai/inference/google/v1beta",
+    "xai": "https://opencode.ai/inference/xai/v1",
+    "mistral": "https://opencode.ai/inference/mistral",
+    "systemone": "https://opencode.ai/inference/systemone/v1",
+    "openai_responses": "https://opencode.ai/inference/openai/v1"
+  },
+
+  "client_version": "1.19.6",
+  "cli_version": "2.4.5",
+  "ai_sdk_openai_compatible_version": "2.0.41",
+  "ai_sdk_provider_utils_version": "4.0.23",
+  "runtime": "bun",
+  "client": "cli",
+
+  "auth": {
+    "scheme": "bearer",
+    "header": "Authorization",
+    "api_key_env": "OPENCODE_API_KEY",
+    "api_key_default": "public",
+    "api_key_literal_free": "public",
+    "oauth_dummy_key": "opencode-oauth-dummy-key",
+    "auth_file": "~/.local/share/opencode/auth.json",
+    "auth_content_env": "OPENCODE_AUTH_CONTENT",
+    "provider_key_field": "apiKey",
+    "org_id_headers": ["x-org-id", "X-Opencode-Org-Id", "X-Org-Id"],
+    "api_key_alt_header": "X-Api-Key",
+    "anthropic_key_header": "x-api-key",
+    "google_key_header": "x-goog-api-key",
+    "anthropic_version": "2023-06-01",
+    "oauth": {
+      "enabled": false,
+      "type": "oauth",
+      "server": "https://opencode.ai/console",
+      "client_id": "opencode-cli",
+      "grant_type_device": "urn:ietf:params:oauth:grant-type:device_code",
+      "grant_type_refresh": "refresh_token",
+      "integration_id": "opencode",
+      "method_id": "device"
+    }
+  },
+
+  "headers": {
+    "Content-Type": "application/json",
+    "Accept": "*/*",
+    "User-Agent": "opencode/${client_version} ai-sdk/provider-utils/${ai_sdk_provider_utils_version} runtime/${runtime}/${runtime_version}",
+    "x-opencode-client": "${client}",
+    "x-opencode-session": "${session_id}",
+    "x-opencode-session-id": "${session_id}",
+    "x-opencode-parent-session-id": "${parent_session_id}",
+    "x-opencode-request": "${user_message_id}",
+    "x-opencode-project": "${project_id}",
+    "x-parent-session-id": "${parent_session_id}",
+    "x-session-affinity": "${session_id}",
+    "X-Session-Id": "${session_id}",
+    "Accept-Encoding": "gzip, deflate, br, zstd",
+    "Connection": "keep-alive",
+    "extra": {}
+  },
+
+  "x_opencode_provider_match": "opencode*",
+  "x_session_affinity_provider_match": "non-opencode",
+
+  "defaults": {
+    "model": "opencode/big-pickle",
+    "wire_model": "big-pickle",
+    "stream": true,
+    "stream_options": { "include_usage": true },
+    "max_tokens": 32000,
+    "output_token_max": 32000,
+    "output_token_max_env": "OPENCODE_EXPERIMENTAL_OUTPUT_TOKEN_MAX",
+    "max_retries": 0,
+    "tool_choice": "auto",
+    "store": false,
+    "include_usage": true,
+    "header_timeout_ms": 300000,
+    "chunk_timeout_ms": 300000,
+    "request_timeout_ms": null,
+    "sse_done_sentinel": "[DONE]",
+    "sse_content_type": "text/event-stream",
+    "models_cache_ttl_ms": 300000,
+    "models_fetch_timeout_ms": 10000,
+    "models_fetch_retries": 2,
+    "models_fetch_retry_base_ms": 200,
+    "title_generation": {
+      "enabled": true,
+      "small": true,
+      "temperature": 0.5,
+      "tools": false,
+      "max_tokens": 32000
+    }
+  },
+
+  "free_model_filter": {
+    "provider": "opencode",
+    "require_cost_zero": ["input", "output", "cache_read", "cache_write"],
+    "exclude_status": ["deprecated"],
+    "allow_anonymous": true,
+    "keyless_api_key": "public",
+    "disable_paid_models_when_keyless": true,
+    "recommended_api_for_chat_completions": "chat-completions",
+    "refresh_from": ["models_dev_url", "models_url"]
+  },
+
+  "free_models": [
+    { "id": "big-pickle", "name": "Big Pickle", "provider": "opencode", "api": "chat-completions", "cost": { "input": 0, "output": 0, "cache_read": 0, "cache_write": 0 }, "limit": { "context": 200000, "input": 160000, "output": 32000 }, "reasoning": true, "tool_call": true, "modalities": { "input": ["text"], "output": ["text"] }, "status": "active", "release_date": "2025-10-17", "family": "big-pickle" },
+    { "id": "mimo-v2.6-flash-free", "name": "MiMo-V2.6-Flash Free", "provider": "opencode", "api": "chat-completions", "cost": { "input": 0, "output": 0, "cache_read": 0, "cache_write": 0 }, "limit": { "context": 200000, "output": 32000 }, "reasoning": true, "tool_call": true, "modalities": { "input": ["text", "image", "audio", "video"], "output": ["text"] }, "status": "active", "release_date": "2026-09-22", "family": "mimo-flash-free" },
+    { "id": "deepseek-v4.1-flash-free", "name": "DeepSeek V4.1 Flash Free", "provider": "opencode", "api": "chat-completions", "cost": { "input": 0, "output": 0, "cache_read": 0, "cache_write": 0 }, "limit": { "context": 200000, "output": 32000 }, "reasoning": true, "tool_call": true, "modalities": { "input": ["text", "image"], "output": ["text"] }, "status": "active", "release_date": "2026-10-17", "family": "deepseek-flash-free" },
+    { "id": "iceman-free", "name": "Iceman Free", "provider": "opencode", "api": "chat-completions", "cost": { "input": 0, "output": 0, "cache_read": 0, "cache_write": 0 }, "limit": { "context": 262144, "output": 131072 }, "reasoning": true, "tool_call": true, "modalities": { "input": ["text"], "output": ["text"] }, "status": "active", "release_date": "2026-11-06", "family": null },
+    { "id": "flint-40b-free", "name": "Flint 40B Free", "provider": "opencode", "api": "chat-completions", "cost": { "input": 0, "output": 0, "cache_read": 0, "cache_write": 0 }, "limit": { "context": 262144, "output": 65536 }, "reasoning": true, "tool_call": true, "modalities": { "input": ["text"], "output": ["text"] }, "status": "active", "release_date": "2026-10-21", "family": "flint-free" },
+    { "id": "nemotron-3.5-super-vl-free", "name": "Nemotron 3.5 Super VL Free", "provider": "opencode", "api": "chat-completions", "cost": { "input": 0, "output": 0, "cache_read": 0, "cache_write": 0 }, "limit": { "context": 1048576, "input": 1048576, "output": 131072 }, "reasoning": true, "tool_call": true, "modalities": { "input": ["text", "image"], "output": ["text"] }, "status": "active", "release_date": "2026-10-15", "family": "nemotron-super-free" },
+    { "id": "nemotron-3.5-lightning-free", "name": "Nemotron 3.5 Lightning Free", "provider": "opencode", "api": "chat-completions", "cost": { "input": 0, "output": 0, "cache_read": 0, "cache_write": 0 }, "limit": { "context": 262144, "output": 262144 }, "reasoning": true, "tool_call": true, "modalities": { "input": ["text"], "output": ["text"] }, "status": "active", "release_date": "2026-08-11", "family": "nemotron-lightning-free" },
+    { "id": "hy4-flash-free", "name": "Hy4 flash Free", "provider": "opencode", "api": "chat-completions", "cost": { "input": 0, "output": 0, "cache_read": 0, "cache_write": 0 }, "limit": { "context": 1048576, "input": 983040, "output": 65536 }, "reasoning": true, "tool_call": true, "modalities": { "input": ["text", "image"], "output": ["text"] }, "status": "active", "release_date": "2026-11-16", "family": "hy-flash-free" },
+    { "id": "seaglass-alpha-free", "name": "Seaglass Alpha Free", "provider": "opencode", "api": "chat-completions", "cost": { "input": 0, "output": 0, "cache_read": 0, "cache_write": 0 }, "limit": { "context": 1048576, "output": 131072 }, "reasoning": true, "tool_call": true, "modalities": { "input": ["text"], "output": ["text"] }, "status": "active", "release_date": "2026-11-26", "family": null },
+    { "id": "subq-savant-1.4-free", "name": "SubQ Savant 1.4 Free", "provider": "opencode", "api": "responses", "cost": { "input": 0, "output": 0, "cache_read": 0, "cache_write": 0 }, "limit": { "context": 4194304, "output": 4194304 }, "reasoning": true, "tool_call": true, "modalities": { "input": ["text", "image", "pdf"], "output": ["text"] }, "status": "beta", "release_date": "2026-12-04", "family": "subq-savant" },
+    { "id": "tinsel-alpha-free", "name": "Tinsel Alpha Free", "provider": "opencode", "api": "responses", "cost": { "input": 0, "output": 0, "cache_read": 0, "cache_write": 0 }, "limit": { "context": 1048576, "output": 524288 }, "reasoning": true, "tool_call": true, "modalities": { "input": ["text", "image", "video", "audio", "pdf"], "output": ["text"] }, "status": "active", "release_date": "2026-12-04", "family": null },
+    { "id": "jev-1.13-free", "name": "Jev 1.13 Free", "provider": "opencode", "api": "systemone", "cost": { "input": 0, "output": 0, "cache_read": 0, "cache_write": 0 }, "limit": { "context": 64000, "output": null }, "reasoning": false, "tool_call": false, "modalities": { "input": ["text", "image"], "output": ["decision"] }, "status": "active", "release_date": null, "family": null }
+  ],
+
+  "model_overrides": {},
+  "extra_headers": {},
+  "provider_options": { "opencode": {} },
+  "provider_options_key": "opencode",
+  "hot_reload": true,
+  "notes": "Re-poll models_url + models_dev_url every 300s; merge account /api/config when OAuth keyed; keyless => apiKey 'public' + only free_models enabled. temperature/top_p/top_k/providerOptions are per-model (ProviderTransform). 'x-opencode-*' session header names are fixed."
+}

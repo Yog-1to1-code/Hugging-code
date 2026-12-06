@@ -1,0 +1,7 @@
+curl
+git
+rclone
+sqlite3
+nodejs
+npm
+tmux

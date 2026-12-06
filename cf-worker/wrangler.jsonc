@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "opencode-hf-tunnel",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-06",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "vars": {
+    "HF_SPACE_URL": "https://your-user-your-space.hf.space",
+    "ALLOWED_ORIGIN": "*"
+  },
+  "triggers": {
+    "crons": ["0 */12 * * *"]
+  }
+  // Required secrets (set via `wrangler secret put <NAME>`):
+  // - HF_TOKEN
+  // - INTERNAL_PROXY_SECRET
+  // - ACCESS_PASSWORD
+  // - SESSION_SECRET
+}

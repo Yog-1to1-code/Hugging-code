@@ -1,0 +1,20 @@
+node_modules/
+.wrangler/
+.dev.vars
+.env*
+__pycache__/
+*.pyc
+.DS_Store
+*.log
+
+# compiled binaries / build artifacts
+oc-bridge/oc-bridge
+oc-bridge/dist/
+oc-bridge/*.test
+dist/
+build/
+out/
+*.exe
+*.dll
+*.so
+*.dylib
